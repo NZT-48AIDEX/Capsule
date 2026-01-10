@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { toast } from "sonner"
+import { toUserMessage } from "@/lib/safe-error"
 import { Loader2, ExternalLink, Save, CheckSquare } from "lucide-react"
 import Link from "next/link"
 
@@ -234,13 +235,8 @@ export function DailyReviewForm({ yesterdayKey, selectedEntryIds = [], initialDr
         setNext("")
         setConvertToTasks(false)
       } else {
-        const errorMessage =
-          typeof result.error === "string"
-            ? result.error
-            : Array.isArray(result.error)
-              ? result.error.map((e: any) => e.message || "Validation error").join(", ")
-              : "Failed to save daily review"
-        toast.error(errorMessage)
+        const error = "error" in result ? result.error : undefined
+        toast.error(toUserMessage(error, "Failed to save daily review"))
       }
     } catch (error) {
       console.error("Error saving daily review:", error)

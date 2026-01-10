@@ -5,7 +5,7 @@ import { getProjectOpenTasks } from "@/app/actions/projects"
 import { EntryCard } from "@/components/entry-card"
 import { EntryDetailDrawer } from "@/components/entry-detail-drawer"
 import { Skeleton } from "@/components/ui/skeleton"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 
 interface Entry {
   id: string

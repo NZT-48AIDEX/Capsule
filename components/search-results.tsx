@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { formatDistanceToNow } from "date-fns"
 import { FileText, Link as LinkIcon, Camera, Mic, CheckSquare, BookOpen, Calendar } from "lucide-react"
 import { cn } from "@/lib/utils"

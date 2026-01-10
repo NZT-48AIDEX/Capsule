@@ -3,7 +3,7 @@
 import * as React from "react"
 import { YesterdayFeed } from "@/components/yesterday-feed"
 import { DailyReviewForm } from "@/components/daily-review-form"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 
 interface Entry {
   id: string

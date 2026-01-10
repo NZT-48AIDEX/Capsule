@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { FileText, CheckSquare, Link as LinkIcon, Search } from "lucide-react"
 
 export function QuickActions() {

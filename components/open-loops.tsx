@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { getOpenTasks } from "@/app/actions/tasks"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { EntryCard } from "./entry-card"
 import { EntryDetailDrawer } from "./entry-detail-drawer"
 import { EmptyState } from "./empty-state"

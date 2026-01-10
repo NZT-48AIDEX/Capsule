@@ -5,7 +5,7 @@ import { getProjectEntries } from "@/app/actions/projects"
 import { TimelineDaySection } from "@/components/timeline-day-section"
 import { EntryDetailDrawer } from "@/components/entry-detail-drawer"
 import { Skeleton } from "@/components/ui/skeleton"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 
 interface Entry {
   id: string
@@ -16,7 +16,7 @@ interface Entry {
   sourceApp?: string | null
   mood?: string | null
   energy?: number | null
-  dayKey: string
+  dayKey?: string
   createdAt: Date
   updatedAt?: Date
   isDone?: boolean

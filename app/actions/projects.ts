@@ -579,7 +579,22 @@ export async function backfillProjectsByTags(
   mappings: z.infer<typeof backfillProjectsByTagsSchema>
 ) {
   try {
-    const validated = backfillProjectsByTagsSchema.parse(mappings)
+    // Use safeParse to handle validation errors gracefully
+    const validationResult = backfillProjectsByTagsSchema.safeParse(mappings)
+    
+    if (!validationResult.success) {
+      // Convert Zod issues to user-friendly string
+      const errorMessages = validationResult.error.issues.map(
+        (issue) => `${issue.path.join(".")}: ${issue.message}`
+      )
+      return {
+        success: false,
+        report: [],
+        error: `Validation failed: ${errorMessages.join(", ")}`,
+      }
+    }
+    
+    const validated = validationResult.data
 
     if (validated.length === 0) {
       return {
@@ -723,13 +738,7 @@ export async function backfillProjectsByTags(
     }
   } catch (error) {
     console.error("Error backfilling projects:", error)
-    if (error instanceof z.ZodError) {
-      return {
-        success: false,
-        report: [],
-        error: error.issues,
-      }
-    }
+    // All errors are now strings - Zod errors handled above
     return {
       success: false,
       report: [],

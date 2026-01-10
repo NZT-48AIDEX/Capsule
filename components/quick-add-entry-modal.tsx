@@ -3,7 +3,7 @@
 import * as React from "react"
 import { createEntry } from "@/app/actions/entries"
 import { setEntryProject } from "@/app/actions/projects"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,

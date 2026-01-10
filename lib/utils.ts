@@ -144,7 +144,7 @@ export function extractWhatMatteredHighlight(content: string | null): string | n
   if (!content) return null
 
   // Parse markdown content to find "What Mattered" section
-  const matteredMatch = content.match(/##\s*What\s+Mattered\s*\n\n(.+?)(?=\n##|$)/is)
+  const matteredMatch = content.match(/##\s*What\s+Mattered\s*\n\n([\s\S]+?)(?=\n##|$)/)
   if (!matteredMatch || !matteredMatch[1]) {
     return null
   }

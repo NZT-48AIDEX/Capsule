@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { EntryCard } from "./entry-card"
 import { cn } from "@/lib/utils"
 
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 
 interface Entry {
   id: string

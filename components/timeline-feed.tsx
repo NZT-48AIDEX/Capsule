@@ -8,7 +8,7 @@ import { EmptyState } from "./empty-state"
 import { Skeleton } from "./ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { Loader2, Clock } from "lucide-react"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 
 interface Entry {
   id: string

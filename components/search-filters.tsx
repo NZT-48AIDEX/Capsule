@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import {

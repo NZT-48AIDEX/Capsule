@@ -1,0 +1,160 @@
+// This is your Prisma schema file for Postgres production,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EntryType {
+  NOTE
+  LINK
+  SCREENSHOT
+  VOICE
+  TASK
+  REFLECTION
+  WEEKLY_REFLECTION
+}
+
+model Entry {
+  id         String    @id @default(cuid())
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  type       EntryType
+  title      String?
+  content    String?
+  url        String?
+  sourceApp String?
+  mood      String?
+  energy    Int?      // 1-10
+  dayKey    String    // YYYY-MM-DD
+  weekKey   String?   // ISO week key like "2025-W52" (for WEEKLY_REFLECTION entries)
+  rawMeta   String?   // JSON stored as string
+  isDone    Boolean   @default(false) // For TASK type
+  doneAt    DateTime? // For TASK type
+  projectId String?
+  project   Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  tags    EntryTag[]
+  persons EntryPerson[]
+  embedding Embedding?
+  reflectionLinks ReflectionLink[] @relation("ReflectionLinks")
+  mentionedInReflections ReflectionLink[] @relation("MentionedInReflections")
+  weeklyLinks WeeklyLink[] @relation("WeeklyLinks")
+  linkedToWeekly WeeklyLink[] @relation("DailyReflections")
+
+  @@index([dayKey])
+  @@index([weekKey])
+  @@index([type, isDone])
+  @@index([projectId])
+}
+
+model Tag {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  color String?
+
+  entries EntryTag[]
+}
+
+model EntryTag {
+  entryId String
+  entry   Entry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  tagId   String
+  tag     Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, tagId])
+}
+
+model Person {
+  id    String  @id @default(cuid())
+  name  String  @unique
+  notes String?
+
+  entries EntryPerson[]
+}
+
+model EntryPerson {
+  entryId  String
+  entry    Entry  @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  personId String
+  person   Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, personId])
+}
+
+model Embedding {
+  id        String   @id @default(cuid())
+  entryId   String   @unique
+  entry     Entry    @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  vector    String   // JSON array of floats stored as string
+  model     String
+  createdAt DateTime @default(now())
+
+  @@index([entryId])
+}
+
+model ReflectionLink {
+  id           String   @id @default(cuid())
+  reflectionId String
+  reflection   Entry    @relation("ReflectionLinks", fields: [reflectionId], references: [id], onDelete: Cascade)
+  entryId      String
+  entry        Entry    @relation("MentionedInReflections", fields: [entryId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+
+  @@index([reflectionId])
+  @@index([entryId])
+}
+
+model ReviewState {
+  id             String   @id @default(cuid())
+  dayKey         String   // today's dayKey (when writing)
+  reviewedDayKey String   // yesterday key being reviewed
+  mattered       String   @default("")
+  unresolved     String   @default("")
+  next           String   @default("")
+  linkedEntryIds String   @default("[]") // JSON string array
+  updatedAt      DateTime @updatedAt
+  createdAt      DateTime @default(now())
+
+  @@unique([dayKey, reviewedDayKey])
+  @@index([dayKey])
+  @@index([reviewedDayKey])
+}
+
+model WeeklyLink {
+  id               String   @id @default(cuid())
+  weeklyId         String
+  weekly           Entry    @relation("WeeklyLinks", fields: [weeklyId], references: [id], onDelete: Cascade)
+  dailyReflectionId String
+  dailyReflection  Entry    @relation("DailyReflections", fields: [dailyReflectionId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+
+  @@index([weeklyId])
+  @@index([dailyReflectionId])
+}
+
+model Settings {
+  id            String   @id @default(cuid())
+  key           String   @unique
+  value         String   // JSON stored as string
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  color       String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  entries Entry[]
+
+  @@index([name])
+}
+

@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { Loader2, Search as SearchIcon } from "lucide-react"
 
 interface Entry {

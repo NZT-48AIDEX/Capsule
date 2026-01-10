@@ -44,6 +44,7 @@ async function main() {
       unresolved: "Test: What's unresolved",
       next: "Test: What's next",
       linkedEntryIds: [testEntry1.id, testEntry2.id],
+      convertToTasks: false,
     })
 
     if (!reflectionResult.success) {
@@ -120,6 +121,7 @@ async function main() {
       unresolved: "Updated: What's unresolved",
       next: "Updated: What's next",
       linkedEntryIds: [testEntry1.id], // Only link one entry now
+      convertToTasks: false,
     })
 
     if (!updateResult.success) {

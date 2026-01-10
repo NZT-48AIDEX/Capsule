@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Loader2, CheckCircle2 } from "lucide-react"
 import { toast } from "sonner"
+import { toUserMessage } from "@/lib/safe-error"
 
 interface Project {
   id: string
@@ -108,11 +109,11 @@ export function BackfillProjects() {
         // Clear mappings after successful apply
         setMappings(new Map())
       } else {
-        toast.error(result.error || "Failed to backfill projects")
+        toast.error(toUserMessage(result.error, "Failed to backfill projects"))
       }
     } catch (error) {
       console.error("Error applying backfill:", error)
-      toast.error("An unexpected error occurred")
+      toast.error(toUserMessage(error, "An unexpected error occurred"))
     } finally {
       setIsApplying(false)
       setShowConfirmDialog(false)

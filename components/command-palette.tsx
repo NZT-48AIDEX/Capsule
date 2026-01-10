@@ -23,7 +23,7 @@ import {
   Eye,
   Sparkles,
 } from "lucide-react"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 
 interface Command {
   id: string

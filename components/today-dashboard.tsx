@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { getTodayEntries } from "@/app/actions/dashboard"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { DashboardFilters } from "./dashboard-filters"
 import { EntryCard } from "./entry-card"
 import { EntryDetailDrawer } from "./entry-detail-drawer"

@@ -149,26 +149,55 @@ Weekly Review synthesizes your daily reflections into a comprehensive weekly sum
 
 ## Running Locally
 
+### Using SQLite (Default)
+
 1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. **Run database migrations:**
+2. **Switch to SQLite schema:**
    ```bash
-   npm run db:migrate
+   npm run db:use-sqlite
    ```
 
-3. **Start dev server:**
+3. **Set DATABASE_URL (optional, defaults to file:./dev.db):**
+   ```bash
+   export DATABASE_URL="file:./dev.db"
+   ```
+
+4. **Run database migrations:**
+   ```bash
+   npm run db:migrate:dev
+   ```
+
+5. **Start dev server:**
    ```bash
    npm run dev
    ```
 
-4. **Open [http://localhost:3000](http://localhost:3000)** in your browser
+6. **Open [http://localhost:3000](http://localhost:3000)** in your browser
+
+### Using Postgres Locally
+
+1. **Set DATABASE_URL:**
+   ```bash
+   export DATABASE_URL="postgresql://user:password@localhost:5432/capsule"
+   ```
+
+2. **Switch to Postgres schema:**
+   ```bash
+   npm run db:use-postgres
+   ```
+
+3. **Run migrations:**
+   ```bash
+   npm run db:migrate:dev
+   ```
 
 ### Prerequisites
 - Node.js 18+ and npm
-- SQLite (included with Prisma)
+- SQLite (included with Prisma) OR Postgres (for production-like local dev)
 
 ### Additional Setup
 
@@ -387,6 +416,11 @@ If a version includes breaking changes:
 
 ### Pre-Deployment
 
+**Environment Check:**
+- Ensure there's no stray `package-lock.json` above the repo root (e.g., in home directory)
+  - Next.js may incorrectly detect workspace root if multiple lockfiles exist
+  - Only `/Users/fren/capsule/package-lock.json` should be present
+
 1. **Bump Version:**
    ```bash
    # Update version in package.json
@@ -403,7 +437,9 @@ If a version includes breaking changes:
    ```
 
 3. **Environment Variables:**
-   - `DATABASE_URL` - SQLite database path (e.g., `file:./prisma/dev.db`)
+   - `DATABASE_URL` - Database connection string
+     - **Production (Postgres)**: `postgresql://user:password@host:5432/database`
+     - **Local (SQLite)**: `file:./dev.db` or `file:./prisma/dev.db`
    - `NEXT_PUBLIC_BASE_URL` - Base URL for API calls (optional, defaults to localhost:3000)
    - `VERCEL_URL` - Auto-set by Vercel (used for internal API calls)
 
@@ -415,25 +451,53 @@ If a version includes breaking changes:
 
 ### Production Deployment
 
-1. **Deploy:**
+1. **Set Environment Variables in Vercel:**
+   - `DATABASE_URL` - Postgres connection string (e.g., from Vercel Postgres or external provider)
+
+2. **Deploy:**
    ```bash
    # Vercel (recommended)
    vercel --prod
-   
-   # Or use your platform's deployment process
    ```
+   - Prisma Client is generated automatically via `postinstall` script during build
 
-2. **Run Migrations:**
+3. **Run Migrations:**
    ```bash
    # After deployment, run migrations
+   vercel env pull  # Get production env vars locally
    npx prisma migrate deploy
    ```
+   - Or use Vercel's post-deploy hook to run migrations automatically
 
-3. **Verify Database:**
+4. **Verify Deployment:**
+   - Check health endpoint: `https://your-app.vercel.app/api/health`
+   - Should return: `{"status":"ok","database":"connected"}`
+
+### Deploying to Vercel
+
+**Required Environment Variables:**
+- `DATABASE_URL` - Postgres connection string (required)
+  - Use Vercel Postgres or external provider (e.g., Neon, Supabase)
+  - Format: `postgresql://user:password@host:5432/database`
+
+**Migration Steps:**
+1. Ensure schema is set to Postgres: `npm run db:use-postgres`
+2. Commit schema changes
+3. Deploy to Vercel: `vercel --prod`
+4. After deployment, run migrations:
    ```bash
-   # Check database connection
-   npx prisma studio  # Or use your database tool
+   vercel env pull  # Get production env vars
+   npm run db:migrate:deploy
    ```
+
+**Smoke Test Checklist:**
+- [ ] Health check: `curl https://your-app.vercel.app/api/health`
+- [ ] Create capture
+- [ ] Run daily review
+- [ ] Generate weekly preview
+- [ ] Regenerate with confirm
+- [ ] Convert unresolved to tasks
+- [ ] Verify in timeline
 
 ### Smoke Tests
 
@@ -483,6 +547,7 @@ Run these tests to verify core functionality:
 
 ### Post-Deployment
 
+- [ ] Health check passes: `curl https://your-app.vercel.app/api/health`
 - [ ] All smoke tests pass
 - [ ] Database migrations applied successfully
 - [ ] No console errors in production

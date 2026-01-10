@@ -192,7 +192,6 @@ async function WeeklyReviewContent({
       selectedStats={selectedStats}
       selectedWeekDayKeys={selectedWeekDayKeys}
       selectedUnresolved={selectedUnresolved}
-      selectedWeekKey={selectedWeekKey}
       isWeekInProgress={isWeekInProgress}
       daysElapsedInWeek={daysElapsedInWeek}
     />

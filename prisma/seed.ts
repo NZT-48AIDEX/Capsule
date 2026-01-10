@@ -1,10 +1,15 @@
 import { PrismaClient, EntryType } from "@prisma/client"
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3"
 
+// Detect database type from DATABASE_URL
 const dbUrl = process.env.DATABASE_URL || "file:./dev.db"
-const adapter = new PrismaBetterSqlite3({ url: dbUrl })
+const isSqlite = dbUrl.startsWith("file:")
 
-const prisma = new PrismaClient({ adapter })
+// For SQLite, use better-sqlite3 adapter
+// For Postgres, use standard PrismaClient
+const prisma = isSqlite
+  ? new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: dbUrl }) })
+  : new PrismaClient()
 
 function getDayKey(date: Date): string {
   return date.toISOString().split("T")[0]

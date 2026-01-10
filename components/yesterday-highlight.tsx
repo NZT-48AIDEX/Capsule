@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { EntryType } from "@prisma/client"
+import { EntryType } from "@/lib/types"
 import { Sparkles, Quote } from "lucide-react"
 import { EmptyState } from "@/components/empty-state"
 import { EntryDetailDrawer } from "@/components/entry-detail-drawer"
