@@ -1,21 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Prevent Prisma from being bundled into client (works with both webpack and Turbopack)
+  // Keep Prisma server-only; client components should never import it.
   serverExternalPackages: ["@prisma/client", ".prisma/client"],
-  webpack: (config, { isServer }) => {
-    // Prevent Prisma from being bundled into client
-    if (!isServer) {
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        "@prisma/client": false,
-        ".prisma/client": false,
-      };
-      config.externals = config.externals || [];
-      config.externals.push("@prisma/client");
-    }
-    return config;
-  },
+  // Explicitly configure Turbopack to avoid webpack config warnings.
+  turbopack: {},
 };
 
 export default nextConfig;
