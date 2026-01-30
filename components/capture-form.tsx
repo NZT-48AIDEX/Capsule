@@ -26,7 +26,7 @@ import { toast } from "sonner"
 import { Check } from "lucide-react"
 
 const entrySchema = z.object({
-  type: z.nativeEnum(EntryType),
+  type: z.enum(["NOTE", "LINK", "SCREENSHOT", "VOICE", "TASK", "REFLECTION", "WEEKLY_REFLECTION"]),
   title: z.string().optional(),
   content: z.string().optional(),
   url: z.string().url().optional().or(z.literal("")),
